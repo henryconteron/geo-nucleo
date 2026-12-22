@@ -1,4 +1,4 @@
-/* geo-nucleo 0.1.0 · Funciones comunes de las herramientas de geociencias. Sin dependencias.
+/* geo-nucleo 0.2.0 · Funciones comunes de las herramientas de geociencias. Sin dependencias.
    En el navegador queda en window.Nucleo; en Node se usa con require. */
 (function (raiz, fabrica) {
   if (typeof module === "object" && module.exports) module.exports = fabrica();
@@ -23,6 +23,33 @@
 
   /** «1.200» y «1,200» pueden ser mil doscientos o 1,2. Quien lee los datos decide qué hacer; aquí solo se detecta. */
   function pareceMiles(t) { return /^[+-]?[1-9]\d{0,2}[.,]\d{3}$/.test(String(t).trim()); }
+
+  /** Separa las columnas de una línea pegada. Devuelve textos, o null si no se puede saber qué coma es decimal.
+      Manda el primero que aparezca de: punto y coma, tabulador, coma, espacios. La coma es decimal si las columnas
+      van separadas por otro signo («-0,51; -78,5; 2,5» o «-0,51 -78,5 2,5»). */
+  function columnas(linea) {
+    var t = String(linea === null || linea === undefined ? "" : linea).trim(), sep = /\s+/;
+    if (!t) return [];
+    if (/;/.test(t)) sep = /;/;
+    else if (/\t/.test(t)) sep = /\t/;
+    else if (/,/.test(t)) {
+      if (/,\s/.test(t) && /\d,\d/.test(t)) return null;                 // «0,5, 1,2»
+      var trozos = t.split(/\s+/), conComa = trozos.filter(function (x) { return /,/.test(x); });
+      if (trozos.length < 2 || !conComa.every(function (x) { return /^[+-]?\d+,\d+$/.test(x); })) sep = /,/;
+    }
+    var c = t.split(sep).map(function (x) { return x.trim(); });
+    while (c.length > 1 && c[c.length - 1] === "") c.pop();              // separador sobrante al final
+    return c;
+  }
+
+  /** Lista de números escrita en un campo: «2, 5, 10», «2 5 10», «0,5; 2» o «0,5 2». Lo que no se entiende da NaN. */
+  function lista(texto) {
+    var t = String(texto === null || texto === undefined ? "" : texto).trim(), sep = /\s+/;
+    if (/[;\n]/.test(t)) sep = /[;\n]+/;
+    else if (/,\s/.test(t) && /\d,\d/.test(t)) return [NaN];
+    else if (/,(\s|$)/.test(t) || !/\s/.test(t)) sep = /[,\s]+/;
+    return t.split(sep).filter(function (x) { return x.trim(); }).map(numero);
+  }
 
   function celda(v) {
     var s = v === null || v === undefined ? "" : String(v);
@@ -52,6 +79,6 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
 
-  return { VERSION: "0.1.0", esc: esc, numero: numero, pareceMiles: pareceMiles, celda: celda, csv: csv,
+  return { VERSION: "0.2.0", esc: esc, numero: numero, pareceMiles: pareceMiles, columnas: columnas, lista: lista, celda: celda, csv: csv,
     codificar: codificar, decodificar: decodificar, descargar: descargar };
 });

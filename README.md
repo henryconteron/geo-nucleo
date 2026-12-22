@@ -7,6 +7,8 @@ Funciones comunes de mis herramientas web de geociencias. Un solo archivo de Jav
 | `esc(texto)` | Deja un texto seguro dentro de HTML o SVG, también en atributos con comilla simple |
 | `numero(texto)` | Lee un número con punto o coma decimal. Si sobra algo (`12abc`, `1.200,5`) da `NaN` en vez de leer una parte |
 | `pareceMiles(texto)` | Detecta textos ambiguos como `1.200`, que pueden ser mil doscientos o 1,2 |
+| `columnas(linea)` | Separa una línea pegada (`;`, tabulador, coma o espacios) sin confundir la coma decimal. Da `null` si es ambigua (`0,5, 1,2`) |
+| `lista(texto)` | Lee números escritos en un campo: `2, 5, 10`, `0,5; 2`. Lo que no se entiende da `NaN` |
 | `celda(valor)`, `csv(filas)` | Escriben CSV con comillas solo donde hacen falta |
 | `codificar(objeto)`, `decodificar(texto)` | Pasan un estado a un enlace y de vuelta. `decodificar` lanza un error si el enlace está dañado |
 | `descargar(nombre, contenido, tipo)` | Descarga un texto o un `Blob` |
