@@ -1,0 +1,19 @@
+name: Una función da un resultado equivocado
+description: Entrada, salida y lo que esperabas
+labels: [bug]
+body:
+  - type: textarea
+    id: entrada
+    attributes:
+      label: Función y entrada
+      placeholder: Nucleo.numero("1.200,5")
+    validations: { required: true }
+  - type: textarea
+    id: salida
+    attributes:
+      label: Qué salió y qué esperabas
+    validations: { required: true }
+  - type: input
+    id: entorno
+    attributes:
+      label: Versión de geo-nucleo y navegador o Node

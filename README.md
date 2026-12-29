@@ -38,6 +38,10 @@ La copia no se edita a mano. Los cambios se hacen aquí, con su prueba, y luego 
 node --test tests/pruebas.js
 ```
 
+## Citar y contribuir
+
+Los datos para citar están en [CITATION.cff](CITATION.cff), los cambios en [CHANGELOG.md](CHANGELOG.md) y la guía para proponer uno en [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licencia
 
 MIT.

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usas esta librería, cítala con estos datos."
+type: software
+title: "geo-nucleo"
+version: 0.3.0
+date-released: 2026-12-29
+authors:
+  - family-names: Conteron
+    given-names: Henry
+repository-code: "https://github.com/henryconteron/geo-nucleo"
+license: MIT
+abstract: "Funciones comunes para herramientas web de geociencias: lectura de números y tablas con coma o punto decimal, exportación CSV y enlaces con datos. Un solo archivo de JavaScript, sin dependencias."
+keywords:
+  - "geociencias"
+  - "JavaScript"
+  - "CSV"
